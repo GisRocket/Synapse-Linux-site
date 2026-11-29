@@ -62,7 +62,61 @@
 </header>
 
     <main id="main" class="wrap main-layout">
-      <header class="page-heading"><p class="eyebrow">ЧЗВ</p><h1>Често задавани въпроси</h1><p class="lead">Кратки отговори на най-честите въпроси за хардуерната поддръжка, Secure Boot, инсталацията и обновяването.</p></header><div class="detail-grid"><article class="detail-card"><h2>Кои NVIDIA видеокарти се поддържат?</h2><p>Поддържат се NVIDIA видеокарти от архитектура Turing (RTX 20 серия) и по-нови, включително лаптопи с хибридна графика (Intel/AMD + NVIDIA).</p></article><article class="detail-card"><h2>Работи ли на 2-в-1 лаптопи със сензорен екран и писалка?</h2><p>Да. Wayland сесията на KDE Plasma поддържа сензорни екрани (touchscreen), автоматично завъртане и активни писалки (stylus).</p></article><article class="detail-card"><h2>Има ли поддръжка за Broadcom Wi-Fi и Bluetooth?</h2><p>Да, включени са необходимите драйвери и фърмуер за Broadcom Wi-Fi и Bluetooth адаптери.</p></article><article class="detail-card"><h2>Как стои въпросът със Secure Boot?</h2><p>Live ISO образът стартира с изключен Secure Boot. След инсталация на x86 UEFI можете да го активирате чрез локален MOK ключ (вижте страница „Настройка“).</p></article><article class="detail-card"><h2>Как да избера между x86_64-v2 и x86_64-v3?</h2><p>x86_64-v3 изисква процесор с AVX2 (Intel Haswell 4-то поколение+ или AMD Ryzen/Excavator) и използва ядрото linux-cachyos. За по-стари процесори изберете x86_64-v2 с linux-zen.</p></article></div>
+      <header class="page-heading">
+  <p class="eyebrow">ЧЗВ</p>
+  <h1>Често задавани въпроси за Synapse Linux</h1>
+  <p class="lead">Кратки отговори за архитектурите, инсталацията, моментните снимки и Secure Boot.</p>
+</header>
+
+<div class="detail-grid">
+  <article class="detail-card">
+    <h2>Какво представлява Synapse Linux?</h2>
+    <p>Synapse Linux е независима Arch-базирана настолна дистрибуция с KDE Plasma и графичен инсталатор Calamares. Използва Btrfs със Snapper за системни моментни снимки и предлага профили x86_64-v2, x86_64-v3 и arm64.</p>
+    <a href="../features/index.html">Функции на системата</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Кой архитектурен профил да избера?</h2>
+    <p>Изберете x86_64-v3 само ако процесорът поддържа AVX2 и всички нужни инструкции. Ако не сте сигурни или имате по-стар x86 компютър, x86_64-v2 е по-широкият избор. arm64 е за съвместими 64-битови ARM устройства; проверете съвместимостта на конкретното устройство.</p>
+    <a href="../downloads/index.html">Сравнение на профилите</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Какви са ориентировъчните изисквания?</h2>
+    <p>За пълна инсталация са нужни приблизително 2 GiB RAM и 20 GiB свободно място. Препоръчват се поне 4 GiB RAM и 30 GiB място за автоматичното разпределение. Реалната съвместимост зависи от компютъра и избраните приложения.</p>
+    <a href="../downloads/index.html">Всички хардуерни бележки</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Може ли системата да се инсталира без интернет?</h2>
+    <p>Основната инсталация с Calamares може да се извърши офлайн. Изтеглянето на допълнителен софтуер и създаването на recovery средата изискват интернет връзка.</p>
+    <a href="../install/index.html">Стъпки за инсталация</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Кога се създава recovery дялът?</h2>
+    <p>Recovery дял от 6 GiB се създава при автоматично пълнодисково разпределение. Схемите alongside и manual не го създават автоматично.</p>
+    <a href="../install/index.html">Бележки за дяловете</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Заменят ли моментните снимки резервното копие?</h2>
+    <p>Не. Btrfs и Snapper помагат да върнете системата към предишно състояние, но не заменят отделно резервно копие на личните файлове.</p>
+    <a href="../features/index.html">Как работят Snapper и Btrfs</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Поддържа ли Synapse Linux Secure Boot?</h2>
+    <p>Инсталационният ISO стартира със Secure Boot изключен. След инсталация той може да бъде настроен ръчно с локален MOK ключ на x86 UEFI компютри. ARM64 Secure Boot не се поддържа.</p>
+    <a href="../setup/index.html">Ръководство за Secure Boot</a>
+  </article>
+
+  <article class="detail-card">
+    <h2>Какво да проверя при инсталация до Windows?</h2>
+    <p>Ако Windows използва BitLocker, подгответе свободното място от Windows — Calamares не може да смалява BitLocker дялове. Не форматирайте EFI дял, който искате да запазите. Прегледайте пълното ръководство преди промяна на дяловете.</p>
+    <a href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Пълно инсталационно ръководство</a>
+  </article>
+</div>
 
     </main>
     <footer class="footer">

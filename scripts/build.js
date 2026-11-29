@@ -81,7 +81,7 @@ async function build() {
     ''
   ].join('\n');
   await fs.writeFile(path.join(root, 'sitemap.xml'), sitemap, 'utf8');
-  await fs.writeFile(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`, 'utf8');
+  await fs.writeFile(path.join(root, 'robots.txt'), `User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`, 'utf8');
   console.log('Built sitemap.xml and robots.txt');
 }
 
