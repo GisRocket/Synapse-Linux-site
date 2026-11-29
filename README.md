@@ -13,7 +13,8 @@ Page links are written in the corresponding `views/pages/*.ejs` files or the sha
 ## Code layout
 
 - `views/pages/*.ejs` contains one source file for each page; `views/layout.ejs` and `views/partials/` provide the shared page frame and navigation.
-- `scripts/build.js` renders those templates into `index.html` and each route folder's `index.html`. Those static files are included for GitHub Pages.
+- `scripts/build.js` renders those templates into `index.html`, each route folder's `index.html`, `sitemap.xml`, and `robots.txt`. Those static files are included for GitHub Pages.
+- Each page gets its own title, search description, canonical URL, and social preview metadata; the homepage also includes WebSite structured data.
 - `package.json` lists EJS and the `npm run build` command.
 - `css/style.css` contains shared colors, components, page layouts, and responsive rules.
 - `js/main.js` handles the theme preference, mobile navigation, and screenshot carousels.

@@ -8,12 +8,23 @@
     <meta property="og:title" content="<%= title %>">
     <meta property="og:description" content="<%= description %>">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Synapse Linux">
+    <meta property="og:locale" content="bg_BG">
     <meta property="og:url" content="<%= pageUrl %>">
+    <meta property="og:image" content="<%= socialImage %>">
+    <meta property="og:image:alt" content="Работен плот на Synapse Linux с KDE Plasma">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= title %>">
+    <meta name="twitter:description" content="<%= description %>">
+    <meta name="twitter:image" content="<%= socialImage %>">
     <link rel="canonical" href="<%= pageUrl %>">
     <link rel="icon" href="<%= root %>assets/favicon.png" type="image/png">
     <link rel="stylesheet" href="<%= root %>css/style.css">
     <title><%= title %></title>
     <script src="<%= root %>js/main.js" defer></script>
+    <% if (structuredData) { %>
+    <script type="application/ld+json"><%- JSON.stringify(structuredData) %></script>
+    <% } %>
   </head>
   <body data-page="<%= page %>">
     <%- include('partials/header') %>

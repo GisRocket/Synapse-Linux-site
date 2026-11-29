@@ -58,8 +58,8 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   if (!image || !frame || !placeholder || !filename || !status) return;
 
   if (images.length === 0) {
-    placeholder.querySelector('strong').textContent = 'Снимките за този профил не са налични';
-    filename.textContent = 'assets/screenshots/themes/';
+    placeholder.querySelector('strong').textContent = 'За този профил няма визуализация';
+    filename.textContent = '';
     carousel.querySelector('.theme-carousel-controls')?.remove();
     return;
   }
@@ -68,9 +68,10 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   function show(index) {
     active = (index + images.length) % images.length;
     const path = `../assets/screenshots/themes/${images[active]}`;
-    filename.textContent = path.replace('../', '');
+    filename.textContent = '';
     frame.classList.remove('has-image');
     placeholder.hidden = false;
+    placeholder.querySelector('strong').textContent = 'Зареждане на визуализацията…';
     image.alt = `${carousel.dataset.themeName} — ${active + 1}`;
     image.src = path;
     status.textContent = `${active + 1} / ${images.length}`;
@@ -86,6 +87,7 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   image.addEventListener('error', () => {
     frame.classList.remove('has-image');
     placeholder.hidden = false;
+    placeholder.querySelector('strong').textContent = 'Визуализацията временно не е налична';
   });
   carousel.querySelectorAll('[data-slide-step]').forEach(button => {
     button.addEventListener('click', () => show(active + Number(button.dataset.slideStep)));
