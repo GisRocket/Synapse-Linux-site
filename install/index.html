@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Synapse Linux — Arch-базирана Linux дистрибуция с KDE Plasma, графична инсталация и поддръжка на x86_64 и ARM64.">
+    <meta property="og:title" content="Synapse Linux — Инсталиране">
+    <meta property="og:description" content="Synapse Linux — Arch-базирана Linux дистрибуция с KDE Plasma, графична инсталация и поддръжка на x86_64 и ARM64.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gisrocket.github.io/Synapse-Linux/install/">
+    <link rel="canonical" href="https://gisrocket.github.io/Synapse-Linux/install/">
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Synapse Linux — Инсталиране</title>
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body data-page="install">
+    <a class="skip" href="#main">Към съдържанието</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Synapse Linux">
+      <img class="brand-mark" src="../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Меню</span><span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Основна навигация">
+      
+      
+        <a href="../features/index.html" class="" >Функции</a>
+      
+        <a href="../downloads/index.html" class="" >Изтегляне</a>
+      
+        <a href="../install/index.html" class="active" aria-current=&#34;page&#34;>Инсталиране</a>
+      
+        <a href="../setup/index.html" class="" >Настройка</a>
+      
+        <a href="../themes/index.html" class="" >Themes</a>
+      
+        <a href="../compare/index.html" class="" >Compare</a>
+      
+        <a href="../project/index.html" class="" >Проект</a>
+      
+      <span class="nav-tools">
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Смени цветовата тема">
+          <span aria-hidden="true">◐</span><span class="theme-label">Тема</span>
+        </button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+    <main id="main" class="wrap main-layout">
+      <header class="page-heading"><p class="eyebrow">Инсталиране</p><h1>Инсталационно ръководство</h1><p class="lead">Предварителната проверка на хардуера и дисковите дялове намалява риска от проблеми по време на инсталацията.</p></header><ol class="steps"><li><span class="step-num">01</span><div><h2>Избор на ISO</h2><p>Профилът трябва да съответства на архитектурата и поддържаните процесорни инструкции.</p></div></li><li><span class="step-num">02</span><div><h2>Запис върху USB носител</h2><p>ISO образът може да бъде записан с Rufus в DD Image mode, balenaEtcher или Ventoy. Записът изтрива съдържанието на USB носителя.</p></div></li><li><span class="step-num">03</span><div><h2>Проверка на live средата</h2><p>Преди инсталация се препоръчва проверка на мрежата, звука, дисплея, яркостта и touchpad-а.</p></div></li><li><span class="step-num">04</span><div><h2>Инсталация с Calamares</h2><p>Инсталаторът се стартира чрез „Install Synapse Linux“. Схемата на дисковите дялове подлежи на внимателен преглед.</p></div></li></ol><aside class="warning"><span class="warning-mark">!</span><div><h2>Важно за Windows и дяловете</h2><p>Инсталацията може да промени данните на диска. Предварителното резервно копие е силно препоръчително. Calamares не може да смалява BitLocker дялове; свободното място трябва да бъде подготвено от Windows. EFI и Windows дялове, които трябва да се запазят, не бива да се форматират.</p><a class="" href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Пълно инсталационно ръководство<span aria-hidden="true"> ↗</span></a></div></aside><div class="detail-grid install-notes"><article class="detail-card"><h2>Secure Boot</h2><p>ISO стартира със Secure Boot изключен. Настройването му след инсталация на x86 UEFI изисква локален MOK ключ и няколко ръчни стъпки. ARM64 Secure Boot не се предоставя.</p><a class="button secondary" href="../setup/index.html">Стъпки за настройка<span aria-hidden="true"> →</span></a></article><article class="detail-card"><h2>Recovery дял</h2><p>Recovery дялът от 6 GiB се създава при автоматично пълнодисково разпределение. Схемите alongside/manual не го добавят автоматично.</p></article></div>
+
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand footer-brand" href="../index.html">
+      <img class="brand-mark" src="../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <span>Независим проект, базиран на Arch Linux.</span>
+    <nav aria-label="Допълнителна навигация">
+      <a href="../setup/index.html">Настройка</a>
+      <a href="../themes/index.html">Themes</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="../project/index.html">Проект</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/blob/main/LICENSE">Лиценз GPL-3.0</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/issues">Поддръжка</a>
+    </nav>
+    <p class="trademark-notice">
+      Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
+      <a href="https://www.linuxfoundation.org/legal/the-linux-mark">Linux Foundation trademark information</a>
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>

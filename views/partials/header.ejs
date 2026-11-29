@@ -1,0 +1,26 @@
+<a class="skip" href="#main">Към съдържанието</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="<%= root %>index.html" aria-label="Synapse Linux">
+      <img class="brand-mark" src="<%= root %>assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Меню</span><span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Основна навигация">
+      <% const links = [
+        ['features', 'Функции'], ['downloads', 'Изтегляне'], ['install', 'Инсталиране'],
+        ['setup', 'Настройка'], ['themes', 'Themes'], ['compare', 'Compare'], ['project', 'Проект']
+      ]; %>
+      <% links.forEach(([key, label]) => { %>
+        <a href="<%= root + key %>/index.html" class="<%= page === key ? 'active' : '' %>" <%= page === key ? 'aria-current="page"' : '' %>><%= label %></a>
+      <% }); %>
+      <span class="nav-tools">
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Смени цветовата тема">
+          <span aria-hidden="true">◐</span><span class="theme-label">Тема</span>
+        </button>
+      </span>
+    </nav>
+  </div>
+</header>

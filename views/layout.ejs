@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="<%= description %>">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= pageUrl %>">
+    <link rel="canonical" href="<%= pageUrl %>">
+    <link rel="icon" href="<%= root %>assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="<%= root %>css/style.css">
+    <title><%= title %></title>
+    <script src="<%= root %>js/main.js" defer></script>
+  </head>
+  <body data-page="<%= page %>">
+    <%- include('partials/header') %>
+    <main id="main" class="wrap main-layout">
+      <%- include('pages/' + page + '.ejs') %>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>

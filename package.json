@@ -1,0 +1,12 @@
+{
+  "name": "synapse-linux-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static EJS site for Synapse Linux and GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "ejs": "^3.1.10"
+  }
+}
