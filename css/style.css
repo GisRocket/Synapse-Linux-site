@@ -581,6 +581,11 @@ button {
   font-size:11px;
   border-top:1px solid var(--border-muted)
 }
+.mok-manager-shot {
+  width:100%;
+  max-width:none;
+  margin:12px 0 0
+}
 .detail-card .feature-icon {
   margin-bottom:13px
 }
