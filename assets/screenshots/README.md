@@ -15,4 +15,4 @@ Theme previews are stored under `themes/`. The Synapse Linux theme configuration
 
 These preview images come from the matching look-and-feel profiles in the [Synapse Linux source repository](https://github.com/GisRocket/Synapse-Linux/tree/master/skel-config/.local/share/plasma/look-and-feel).
 
-The Secure Boot guide uses `secureboot/mok-manager.webp`. The quick start page reuses that image and `assets/desktop-slide1.jpg`. Its live-session, USB boot-menu, and Calamares screenshot slots remain optional; if an image is absent, the page keeps its labeled placeholder and the build omits the broken image request.
+The Secure Boot guide uses `secureboot/mok-manager.webp`. The quick start page reuses that image and `assets/desktop-slide1.jpg`. Optional screenshots are removed during the build when their image files are absent.

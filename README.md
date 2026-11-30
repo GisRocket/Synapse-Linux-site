@@ -41,3 +41,7 @@ The theme gallery and Secure Boot guide use local screenshots under `assets/scre
 ## Brand assets
 
 `assets/synapse-logo.png` and `assets/synapse-wallpaper.webp` are optimized web copies of the official logo and wallpaper in the project's `branding/synapse/` folder. `assets/desktop-slide1.jpg` is a still frame from its installer slideshow video and is used on the features and quick start pages.
+
+## ISO signing
+
+ISO releases are cryptographically signed with the Synapse Linux MOK key.

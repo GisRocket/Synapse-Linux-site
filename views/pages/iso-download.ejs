@@ -6,7 +6,7 @@
     <div><dt><%= locale === 'en' ? 'File' : 'Файл' %></dt><dd><code><%= iso.filename %></code></dd></div>
     <div><dt><%= locale === 'en' ? 'Size' : 'Размер' %></dt><dd><%= (iso.bytes / 1073741824).toFixed(2) %> GiB</dd></div>
   </dl>
-  <p class="iso-profile-note"><%= locale === 'en' ? iso.notesEn : iso.notesBg %></p>
+  <p class="iso-profile-note"><%= locale === 'en' ? iso.notesEn : iso.notesBg %> <%= locale === 'en' ? 'Cryptographically signed with the Synapse Linux MOK key.' : 'Криптографски подписан с MOK ключа на Synapse Linux.' %></p>
   <div class="actions iso-actions">
     <a class="button primary" href="<%= iso.sourceforge %>"><%= locale === 'en' ? 'Download from SourceForge' : 'Изтегли от SourceForge' %><span aria-hidden="true"> ↓</span></a>
     <a class="button secondary" href="<%= iso.mirror %>">Hugging Face mirror<span aria-hidden="true"> ↓</span></a>
@@ -14,8 +14,8 @@
   </div>
 </section>
 <section class="setup-section checksum-section">
-  <h2><%= locale === 'en' ? 'Verify the SHA-256 checksum' : 'Проверка на SHA-256' %></h2>
-  <p class="section-intro"><%= locale === 'en' ? 'Compare this value with the checksum shown on the SourceForge file page before writing the ISO to a USB drive.' : 'Сравнете тази стойност с публикуваната в SourceForge, преди да запишете ISO файла на USB носител.' %></p>
+  <h2>SHA-256 <%= locale === 'en' ? 'checksum' : 'контролна сума' %></h2>
+  <p class="section-intro"><%= locale === 'en' ? 'SHA-256 value for this ISO image.' : 'SHA-256 стойност за този ISO образ.' %></p>
   <p class="checksum-value"><code><%= iso.sha256 %></code></p>
   <a class="button secondary" href="<%= iso.sha256Page %>"><%= locale === 'en' ? 'SHA-256 details on SourceForge' : 'SHA-256 в SourceForge' %><span aria-hidden="true"> ↗</span></a>
 </section>
