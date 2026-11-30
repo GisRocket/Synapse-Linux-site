@@ -1,0 +1,22 @@
+<header class="page-heading"><p class="eyebrow">Synapse Linux · <%= locale === 'en' ? '2026.11 release' : 'Издания 2026.11' %></p><h1><%= locale === 'en' ? 'ISO for ' : 'ISO за ' %><%= iso.profile %></h1><p class="lead"><%= locale === 'en' ? 'Build for ' : 'Файл за ' %><%= iso.architecture %>, <%= locale === 'en' ? 'with the' : 'с ядро' %> <code><%= iso.kernel %></code>. <%= locale === 'en' ? 'Choose SourceForge or the Hugging Face mirror.' : 'Изберете SourceForge или Hugging Face mirror.' %></p></header>
+<section class="iso-download-panel">
+  <h2>Synapse Linux 2026.11</h2>
+  <dl class="iso-facts">
+    <div><dt><%= locale === 'en' ? 'Profile' : 'Профил' %></dt><dd><%= iso.profile %></dd></div>
+    <div><dt><%= locale === 'en' ? 'File' : 'Файл' %></dt><dd><code><%= iso.filename %></code></dd></div>
+    <div><dt><%= locale === 'en' ? 'Size' : 'Размер' %></dt><dd><%= (iso.bytes / 1073741824).toFixed(2) %> GiB</dd></div>
+  </dl>
+  <p class="iso-profile-note"><%= locale === 'en' ? iso.notesEn : iso.notesBg %></p>
+  <div class="actions iso-actions">
+    <a class="button primary" href="<%= iso.sourceforge %>"><%= locale === 'en' ? 'Download from SourceForge' : 'Изтегли от SourceForge' %><span aria-hidden="true"> ↓</span></a>
+    <a class="button secondary" href="<%= iso.mirror %>">Hugging Face mirror<span aria-hidden="true"> ↓</span></a>
+    <a class="button secondary" href="<%= root %>assets/downloads/torrents/<%= iso.torrent %>" download><%= locale === 'en' ? 'Download torrent file' : 'Изтегли торент файла' %><span aria-hidden="true"> ↓</span></a>
+  </div>
+</section>
+<section class="setup-section checksum-section">
+  <h2><%= locale === 'en' ? 'Verify the SHA-256 checksum' : 'Проверка на SHA-256' %></h2>
+  <p class="section-intro"><%= locale === 'en' ? 'Compare this value with the checksum shown on the SourceForge file page before writing the ISO to a USB drive.' : 'Сравнете тази стойност с публикуваната в SourceForge, преди да запишете ISO файла на USB носител.' %></p>
+  <p class="checksum-value"><code><%= iso.sha256 %></code></p>
+  <a class="button secondary" href="<%= iso.sha256Page %>"><%= locale === 'en' ? 'SHA-256 details on SourceForge' : 'SHA-256 в SourceForge' %><span aria-hidden="true"> ↗</span></a>
+</section>
+<p class="fine-print"><a href="<%= root %><%= locale === 'en' ? 'en/' : '' %>downloads/index.html">← <%= locale === 'en' ? 'All profiles and downloads' : 'Всички архитектури и издания' %></a></p>

@@ -1,0 +1,21 @@
+<header class="page-heading"><p class="eyebrow">Themes</p><h1>KDE Plasma themes and layouts</h1><p class="lead">Synapse Linux includes several ready-made visual profiles that you can change at any time.</p></header>
+<% const themes = [
+  { name:'Synapse Light (Win 10/11)', desc:'Light Synapse theme inspired by Windows 10/11.', group:'synapse', imgs:['synapse-light-1.png','synapse-light-2.jpg'] },
+  { name:'Synapse Dark (Win 10/11)', desc:'Dark Synapse theme inspired by Windows 10/11.', group:'synapse', imgs:['synapse-dark-1.png','synapse-dark-2.jpg'] },
+  { name:'Glassy Light (macOS)', desc:'Light theme with a translucent macOS-inspired style.', group:'modern', imgs:['glassy-light-1.png','glassy-light-2.jpg'] },
+  { name:'Glassy Dark (macOS)', desc:'Dark theme with a translucent macOS-inspired style.', group:'modern', imgs:['glassy-dark-1.png','glassy-dark-2.jpg'] },
+  { name:'GNOME Light', desc:'Light theme inspired by the GNOME desktop.', group:'modern', imgs:['gnome-light-1.png','gnome-light-2.jpg'] },
+  { name:'GNOME Dark', desc:'Dark theme inspired by the GNOME desktop.', group:'modern', imgs:['gnome-dark-1.png','gnome-dark-2.jpg'] },
+  { name:'Ubuntu Light', desc:'Light theme in the style of Ubuntu.', group:'modern', imgs:['ubuntu-light-1.png','ubuntu-light-2.jpg'] },
+  { name:'Ubuntu Dark', desc:'Dark theme in the style of Ubuntu.', group:'modern', imgs:['ubuntu-dark-1.png','ubuntu-dark-2.jpg'] },
+  { name:'WinXP Homestead', desc:'Light classic Windows XP Homestead theme.', group:'classic', imgs:['winxp-light-1-1.png','winxp-light-1-2.jpg'] },
+  { name:'WinXP Luna', desc:'Light classic Windows XP Luna theme.', group:'classic', imgs:['winxp-light-2-1.png','winxp-light-2-2.jpg'] },
+  { name:'WinXP Zune', desc:'Dark classic Windows XP Zune theme.', group:'classic', imgs:['winxp-dark-1.png','winxp-dark-2.jpg'] },
+  { name:'Longhorn Slate Light', desc:'Light classic Longhorn Slate theme.', group:'classic', imgs:['longhorn-light-1.png','longhorn-light-2.jpg'] },
+  { name:'Longhorn Slate Blue', desc:'Dark classic Longhorn Slate theme.', group:'classic', imgs:['longhorn-dark-1.png','longhorn-dark-2.jpg'] }
+]; const groups = [
+  {id:'synapse', label:'Synapse', heading:'Synapse themes', intro:'The standard light and dark Synapse Linux profiles.'},
+  {id:'modern', label:'Desktop styles', heading:'Modern desktop layouts', intro:'Layouts with a bottom or floating panel for everyday use.'},
+  {id:'classic', label:'Classic styles', heading:'Classic desktop layouts', intro:'Familiar arrangements inspired by traditional desktop environments.'}
+]; %>
+<% groups.forEach(group => { %><section class="theme-group"><div class="section-title"><div><p class="eyebrow"><%= group.label %></p><h2><%= group.heading %></h2></div><p><%= group.intro %></p></div><div class="theme-gallery"><% themes.filter(theme => theme.group === group.id).forEach(theme => { %><article class="theme-card"><div class="theme-card-heading"><div><p class="eyebrow"><%= group.label %></p><h3><%= theme.name %></h3></div><p><%= theme.desc %></p></div><div class="theme-carousel" role="group" aria-label="<%= theme.name %>" data-theme-name="<%= theme.name %>" data-images='<%- JSON.stringify(theme.imgs) %>'><div class="theme-image-frame"><img class="theme-slide-image" alt="" loading="lazy"><div class="theme-image-placeholder"><strong>Loading preview…</strong><code></code></div></div><div class="theme-carousel-controls"><button class="icon-button" type="button" data-slide-step="-1" aria-label="Previous image">←</button><div class="theme-slide-dots"><button type="button" data-slide-to="0" aria-label="<%= theme.name %>: Image 1" aria-pressed="true">1</button><button type="button" data-slide-to="1" aria-label="<%= theme.name %>: Image 2" aria-pressed="false">2</button></div><span class="theme-slide-status">1 / 2</span><button class="icon-button" type="button" data-slide-step="1" aria-label="Next image">→</button></div></div></article><% }) %></div></section><% }) %><p class="fine-print">Browse the visual profiles and choose a layout that suits you.</p>

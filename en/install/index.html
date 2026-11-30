@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Prepare a USB drive and install Synapse Linux, with important notes about disk partitions, Windows, and BitLocker.">
+    <meta property="og:title" content="Install Synapse Linux — installation guide">
+    <meta property="og:description" content="Prepare a USB drive and install Synapse Linux, with important notes about disk partitions, Windows, and BitLocker.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Synapse Linux">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://gisrocket.github.io/Synapse-Linux/en/install/">
+    <meta property="og:image" content="https://gisrocket.github.io/Synapse-Linux/assets/desktop-slide1.jpg">
+    <meta property="og:image:alt" content="Synapse Linux desktop with KDE Plasma">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Install Synapse Linux — installation guide">
+    <meta name="twitter:description" content="Prepare a USB drive and install Synapse Linux, with important notes about disk partitions, Windows, and BitLocker.">
+    <meta name="twitter:image" content="https://gisrocket.github.io/Synapse-Linux/assets/desktop-slide1.jpg">
+    <link rel="canonical" href="https://gisrocket.github.io/Synapse-Linux/en/install/">
+    <link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/install/">
+    <link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/install/">
+    <link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/install/">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../../css/style.css">
+    <title>Install Synapse Linux — installation guide</title>
+    <script src="../../js/main.js" defer></script>
+    
+  </head>
+  <body data-page="install" data-root="../../">
+    <a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../en/index.html" aria-label="Synapse Linux">
+      <img class="brand-mark" src="../../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Menu</span><span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation">
+      
+      
+        <a href="../../en/features/index.html" class="" >Features</a>
+      
+        <a href="../../en/downloads/index.html" class="" >Downloads</a>
+      
+        <a href="../../en/install/index.html" class="active" aria-current=&#34;page&#34;>Install</a>
+      
+        <a href="../../en/setup/index.html" class="" >Setup</a>
+      
+        <a href="../../en/themes/index.html" class="" >Themes</a>
+      
+        <a href="../../en/compare/index.html" class="" >Compare</a>
+      
+        <a href="../../en/project/index.html" class="" >Project</a>
+      
+      <span class="nav-tools">
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Change color theme">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span class="language-switch" role="group" aria-label="Language: English"><span class="language-current" aria-current="true">EN</span><a href="../../install/index.html" lang="bg" aria-label="Switch to Bulgarian">BG</a></span>
+      </span>
+    </nav>
+  </div>
+</header>
+
+    <main id="main" class="wrap main-layout">
+      <header class="page-heading"><p class="eyebrow">Installation</p><h1>Installation guide</h1><p class="lead">Checking hardware and disk partitions in advance helps reduce installation problems.</p></header><ol class="steps"><li><span class="step-num">01</span><div><h2>Choose an ISO</h2><p>Select a profile that matches your architecture and supported processor instructions.</p></div></li><li><span class="step-num">02</span><div><h2>Write it to a USB drive</h2><p>Write the ISO with Rufus in DD Image mode, balenaEtcher, or Ventoy. Writing erases the USB drive.</p></div></li><li><span class="step-num">03</span><div><h2>Check the live environment</h2><p>Before installation, check networking, sound, display, brightness, and the touchpad.</p></div></li><li><span class="step-num">04</span><div><h2>Install with Calamares</h2><p>Start the installer with “Install Synapse Linux.” Review the disk layout carefully before applying it.</p></div></li></ol><aside class="warning"><span class="warning-mark">!</span><div><h2>Windows and partition warning</h2><p>Installation can change data on the disk. A backup is strongly recommended. Calamares cannot resize BitLocker partitions; prepare free space in Windows. Do not format EFI or Windows partitions that you want to keep.</p><a href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Full installation guide<span aria-hidden="true"> ↗</span></a></div></aside><div class="detail-grid install-notes"><article class="detail-card"><h2>Secure Boot</h2><p>The ISO boots with Secure Boot disabled. Enabling it after installation on x86 UEFI requires a local MOK key and several manual steps. ARM64 Secure Boot is not supported.</p><a class="button secondary" href="../setup/index.html">Setup instructions<span aria-hidden="true"> →</span></a></article><article class="detail-card"><h2>Recovery partition</h2><p>A 6 GiB recovery partition is created for automatic full-disk partitioning. Alongside and manual layouts do not add it automatically.</p></article></div>
+
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand footer-brand" href="../../en/index.html">
+      <img class="brand-mark" src="../../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <span>Independent project based on Arch Linux.</span>
+    <nav aria-label="Additional navigation">
+      <a href="../../en/setup/index.html">Setup</a>
+      <a href="../../en/themes/index.html">Themes</a>
+      <a href="../../en/compare/index.html">Compare</a>
+      <a href="../../en/project/index.html">Project</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/blob/main/LICENSE">GPL-3.0 license</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/issues">Support</a>
+    </nav>
+    <p class="trademark-notice">
+      Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
+      <a href="https://www.linuxfoundation.org/legal/the-linux-mark">Linux Foundation trademark information</a>
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>

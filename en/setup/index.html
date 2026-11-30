@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Configure Synapse Linux after installation and follow the x86 UEFI Secure Boot guide.">
+    <meta property="og:title" content="Set up Synapse Linux and Secure Boot">
+    <meta property="og:description" content="Configure Synapse Linux after installation and follow the x86 UEFI Secure Boot guide.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Synapse Linux">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://gisrocket.github.io/Synapse-Linux/en/setup/">
+    <meta property="og:image" content="https://gisrocket.github.io/Synapse-Linux/assets/desktop-slide1.jpg">
+    <meta property="og:image:alt" content="Synapse Linux desktop with KDE Plasma">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Set up Synapse Linux and Secure Boot">
+    <meta name="twitter:description" content="Configure Synapse Linux after installation and follow the x86 UEFI Secure Boot guide.">
+    <meta name="twitter:image" content="https://gisrocket.github.io/Synapse-Linux/assets/desktop-slide1.jpg">
+    <link rel="canonical" href="https://gisrocket.github.io/Synapse-Linux/en/setup/">
+    <link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/setup/">
+    <link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/setup/">
+    <link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/setup/">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../../css/style.css">
+    <title>Set up Synapse Linux and Secure Boot</title>
+    <script src="../../js/main.js" defer></script>
+    
+  </head>
+  <body data-page="setup" data-root="../../">
+    <a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../en/index.html" aria-label="Synapse Linux">
+      <img class="brand-mark" src="../../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Menu</span><span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation">
+      
+      
+        <a href="../../en/features/index.html" class="" >Features</a>
+      
+        <a href="../../en/downloads/index.html" class="" >Downloads</a>
+      
+        <a href="../../en/install/index.html" class="" >Install</a>
+      
+        <a href="../../en/setup/index.html" class="active" aria-current=&#34;page&#34;>Setup</a>
+      
+        <a href="../../en/themes/index.html" class="" >Themes</a>
+      
+        <a href="../../en/compare/index.html" class="" >Compare</a>
+      
+        <a href="../../en/project/index.html" class="" >Project</a>
+      
+      <span class="nav-tools">
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Change color theme">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span class="language-switch" role="group" aria-label="Language: English"><span class="language-current" aria-current="true">EN</span><a href="../../setup/index.html" lang="bg" aria-label="Switch to Bulgarian">BG</a></span>
+      </span>
+    </nav>
+  </div>
+</header>
+
+    <main id="main" class="wrap main-layout">
+      <header class="page-heading"><p class="eyebrow">Setup</p><h1>First-run setup and Secure Boot</h1><p class="lead">The first-run assistant helps you choose a look and configure a few basic settings. Secure Boot instructions are also included below.</p></header><section class="setup-section"><h2>First-run assistant</h2><p class="section-intro">On your first KDE Plasma session, configure the system to suit your preferences.</p><div class="setup-step-grid"><article class="detail-card setup-step"><span class="step-num">01</span><div><h3>Choose a theme</h3><p>Select a light, dark, or classic desktop appearance.</p></div></article><article class="detail-card setup-step"><span class="step-num">02</span><div><h3>Updates and packages</h3><p>Check for system updates and install the applications you need.</p></div></article><article class="detail-card setup-step"><span class="step-num">03</span><div><h3>System snapshots</h3><p>Btrfs and Snapper are ready for automatic and manual restore points.</p></div></article></div></section><section class="setup-section"><h2>Browse the themes</h2><p class="section-intro">Preview the prepared KDE Plasma profiles and desktop layouts.</p><a class="button secondary" href="../themes/index.html">Open the themes page<span aria-hidden="true"> →</span></a></section><section class="setup-section secure-boot-section"><h2>Secure Boot setup (x86 UEFI)</h2><p class="section-intro">The live environment starts with Secure Boot disabled. After installation, you can enable it with a local MOK key.</p><aside class="notice"><strong>Before you begin</strong><p>Make sure the system was installed in UEFI mode and boot into the installed system, not the live ISO.</p></aside><ol class="secure-steps"><li class="secure-step"><div><h3>Enable a local MOK key</h3><p>Generate and enroll a MOK key:</p><pre><code>sudo synapse-secureboot enable</code></pre></div></li><li class="secure-step"><div><h3>Restart and enroll the key in MokManager</h3><p>At the next boot, the blue MokManager screen will ask you to confirm the key enrollment.</p></div></li><li class="secure-step"><div><h3>Enable Secure Boot in UEFI</h3><p>After the key is enrolled, open the UEFI/BIOS settings and enable Secure Boot.</p></div></li><li class="secure-step"><div><h3>Set the default boot behavior</h3><p>Optionally set the default startup behavior:</p><pre><code>sudo synapse-secureboot default</code></pre></div></li></ol><aside class="notice mok-notice"><figure class="desktop-shot mok-manager-shot"><img src="../../assets/screenshots/secureboot/mok-manager.webp" alt="The MokManager blue screen with the key enrollment option selected." loading="lazy" width="1160" height="360"><figcaption>MokManager with “Enroll key from disk” selected</figcaption></figure></aside><div class="command-notes"><article class="detail-card"><h3>Check status</h3><p>Check whether Secure Boot is active and keys are enrolled:</p><pre><code>sudo synapse-secureboot status</code></pre></article><article class="detail-card"><h3>Disable or remove</h3><p>If needed, remove the enrolled keys or disable Secure Boot:</p><pre><code>sudo synapse-secureboot disable</code></pre></article></div><aside class="warning"><span class="warning-mark">!</span><div><h2>Important</h2><p>Do not change UEFI keys unless you understand how they work on your hardware. An incorrect configuration may prevent booting.</p></div></aside><p class="syntax-note">These commands require administrator privileges (sudo).</p><a class="button secondary" href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Full guide on GitHub<span aria-hidden="true"> →</span></a></section>
+
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand footer-brand" href="../../en/index.html">
+      <img class="brand-mark" src="../../assets/synapse-logo.png" alt="">
+      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+    </a>
+    <span>Independent project based on Arch Linux.</span>
+    <nav aria-label="Additional navigation">
+      <a href="../../en/setup/index.html">Setup</a>
+      <a href="../../en/themes/index.html">Themes</a>
+      <a href="../../en/compare/index.html">Compare</a>
+      <a href="../../en/project/index.html">Project</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/blob/main/LICENSE">GPL-3.0 license</a>
+      <a href="https://github.com/GisRocket/Synapse-Linux/issues">Support</a>
+    </nav>
+    <p class="trademark-notice">
+      Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
+      <a href="https://www.linuxfoundation.org/legal/the-linux-mark">Linux Foundation trademark information</a>
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>

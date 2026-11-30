@@ -54,11 +54,12 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   const frame = image?.closest('.theme-image-frame');
   const placeholder = carousel.querySelector('.theme-image-placeholder');
   const filename = placeholder?.querySelector('code');
+  const english = document.documentElement.lang === 'en';
   const status = carousel.querySelector('.theme-slide-status');
   if (!image || !frame || !placeholder || !filename || !status) return;
 
   if (images.length === 0) {
-    placeholder.querySelector('strong').textContent = 'За този профил няма визуализация';
+    placeholder.querySelector('strong').textContent = english ? 'No preview is available for this profile.' : 'За този профил няма визуализация';
     filename.textContent = '';
     carousel.querySelector('.theme-carousel-controls')?.remove();
     return;
@@ -67,11 +68,11 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   let active = 0;
   function show(index) {
     active = (index + images.length) % images.length;
-    const path = `../assets/screenshots/themes/${images[active]}`;
+    const path = `${document.body.dataset.root || ''}assets/screenshots/themes/${images[active]}`;
     filename.textContent = '';
     frame.classList.remove('has-image');
     placeholder.hidden = false;
-    placeholder.querySelector('strong').textContent = 'Зареждане на визуализацията…';
+    placeholder.querySelector('strong').textContent = english ? 'Loading preview…' : 'Зареждане на визуализацията…';
     image.alt = `${carousel.dataset.themeName} — ${active + 1}`;
     image.src = path;
     status.textContent = `${active + 1} / ${images.length}`;
@@ -87,7 +88,7 @@ document.querySelectorAll('.theme-carousel').forEach(carousel => {
   image.addEventListener('error', () => {
     frame.classList.remove('has-image');
     placeholder.hidden = false;
-    placeholder.querySelector('strong').textContent = 'Визуализацията временно не е налична';
+    placeholder.querySelector('strong').textContent = english ? 'Preview temporarily unavailable.' : 'Визуализацията временно не е налична';
   });
   carousel.querySelectorAll('[data-slide-step]').forEach(button => {
     button.addEventListener('click', () => show(active + Number(button.dataset.slideStep)));

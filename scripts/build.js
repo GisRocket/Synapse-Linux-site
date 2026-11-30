@@ -5,6 +5,53 @@ const ejs = require('ejs');
 
 const root = path.resolve(__dirname, '..');
 const siteUrl = 'https://gisrocket.github.io/Synapse-Linux/';
+// Release filenames and SHA-256 values are taken from the matching SourceForge file entries.
+const isoReleases = [
+  {
+    slug: 'x86_64-v2', profile: 'x86_64-v2', architecture: 'x86_64', kernel: 'linux-zen',
+    filename: 'Synapse-Linux-2026.11-x86_64-v2-2026.11.28-x86_64.iso',
+    torrent: 'Synapse-Linux-2026.11-x86_64-v2-2026.11.28-x86_64.iso.torrent',
+    bytes: 6528008192,
+    sourceforge: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-x86_64-v2-2026.11.28-x86_64.iso/download',
+    mirror: 'https://huggingface.co/datasets/GisAi/Synapse-Linux/resolve/main/Synapse-Linux-2026.11-x86_64-v2-2026.11.28-x86_64.iso',
+    sha256: '1e89f629ced1ccd7f431ff18f3617e1960a732b68e5dc6b1988142ac0845ea3a',
+    sha256Page: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-x86_64-v2-2026.11.28-x86_64.iso/',
+    notesBg: 'Изисква cx16, lahf_lm, popcnt, SSE3/PNI, SSSE3, SSE4.1 и SSE4.2. Зареждане чрез Syslinux (BIOS) или GRUB (UEFI).',
+    notesEn: 'Requires cx16, lahf_lm, popcnt, SSE3/PNI, SSSE3, SSE4.1, and SSE4.2. Boots with Syslinux (BIOS) or GRUB (UEFI).'
+  },
+  {
+    slug: 'x86_64-v3', profile: 'x86_64-v3', architecture: 'x86_64', kernel: 'linux-cachyos',
+    filename: 'Synapse-Linux-2026.11-x86_64-v3-2026.11.28-x86_64.iso',
+    torrent: 'Synapse-Linux-2026.11-x86_64-v3-2026.11.28-x86_64.iso.torrent',
+    bytes: 6781411328,
+    sourceforge: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-x86_64-v3-2026.11.28-x86_64.iso/download',
+    mirror: 'https://huggingface.co/datasets/GisAi/Synapse-Linux/resolve/main/Synapse-Linux-2026.11-x86_64-v3-2026.11.28-x86_64.iso',
+    sha256: '573314bf9b03698e7dcaf4909339bb17a1a0e5ee56fa2158ca63c8ce75a99a70',
+    sha256Page: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-x86_64-v3-2026.11.28-x86_64.iso/',
+    notesBg: 'Изисква AVX2 и останалите инструкции от x86-64-v3. Зареждане чрез Syslinux (BIOS) или GRUB (UEFI). Поддържа kpatch.',
+    notesEn: 'Requires AVX2 and the rest of the x86-64-v3 instruction set. Boots with Syslinux (BIOS) or GRUB (UEFI). Supports kpatch.'
+  },
+  {
+    slug: 'arm64', profile: 'ARM64 (aarch64)', architecture: 'ARM64', kernel: 'linux-aarch64',
+    filename: 'Synapse-Linux-2026.11-arm64-2026.11.29-aarch64.iso',
+    torrent: 'Synapse-Linux-2026.11-arm64.torrent',
+    bytes: 6816501760,
+    sourceforge: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-arm64-2026.11.29-aarch64.iso/download',
+    mirror: 'https://huggingface.co/datasets/GisAi/Synapse-Linux/resolve/main/Synapse-Linux-2026.11-arm64-2026.11.29-aarch64.iso',
+    sha256: '38dd57a629e296fc7a63057993a69818dd931080405f375764700805757a8c34',
+    sha256Page: 'https://sourceforge.net/projects/synapse-linux/files/2026.11/Synapse-Linux-2026.11-arm64-2026.11.29-aarch64.iso/',
+    notesBg: 'За съвместими 64-битови ARM устройства с UEFI. Поддръжката зависи от устройството, фърмуера и наличните драйвери.',
+    notesEn: 'For compatible 64-bit ARM devices with UEFI. Support depends on the device, firmware, and available drivers.'
+  }
+];
+
+for (const iso of isoReleases) {
+  if (!/^[a-f0-9]{64}$/.test(iso.sha256)) throw new Error(`Invalid SHA-256 for ${iso.filename}`);
+  if (!fileSystem.existsSync(path.join(root, 'assets', 'downloads', 'torrents', iso.torrent))) {
+    throw new Error(`Missing torrent file for ${iso.filename}`);
+  }
+}
+
 const pages = [
   { page: 'home', output: 'index.html', route: '', title: 'Synapse Linux — Arch и KDE Plasma', description: 'Synapse Linux е Arch-базирана настолна система с KDE Plasma, графичен инсталатор Calamares и инструменти за моментни снимки и възстановяване.' },
   { page: 'features', output: 'features/index.html', route: 'features/', title: 'Функции на Synapse Linux — KDE и възстановяване', description: 'Разгледайте KDE Plasma, Calamares, Btrfs със Snapper, първоначалната настройка, Synapse Run и възстановяването в Synapse Linux.' },
@@ -18,13 +65,61 @@ const pages = [
   { page: 'quickstart', output: 'quickstart/index.html', route: 'quickstart/', title: 'Бърз старт със Synapse Linux', description: 'Кратко ръководство за избор на ISO, стартиране от USB, инсталиране и първото стартиране на Synapse Linux.' }
 ];
 
+const englishPages = [
+  ['home', 'index.html', '', 'Synapse Linux — Arch Linux and KDE Plasma', 'An independent Arch-based desktop distribution with KDE Plasma, the Calamares installer, three hardware profiles, and Btrfs snapshots.'],
+  ['features', 'features/index.html', 'features/', 'Synapse Linux features — KDE and recovery', 'Explore KDE Plasma, Calamares, Btrfs and Snapper, first-run setup, Synapse Run, and recovery tools.'],
+  ['downloads', 'downloads/index.html', 'downloads/', 'Download Synapse Linux — x86_64 and ARM64', 'Compare the x86_64-v2, x86_64-v3, and ARM64 profiles and choose the ISO that matches your hardware.'],
+  ['install', 'install/index.html', 'install/', 'Install Synapse Linux — installation guide', 'Prepare a USB drive and install Synapse Linux, with important notes about disk partitions, Windows, and BitLocker.'],
+  ['setup', 'setup/index.html', 'setup/', 'Set up Synapse Linux and Secure Boot', 'Configure Synapse Linux after installation and follow the x86 UEFI Secure Boot guide.'],
+  ['themes', 'themes/index.html', 'themes/', 'Synapse Linux themes — KDE Plasma', 'Browse KDE Plasma layouts and visual themes for Synapse Linux.'],
+  ['compare', 'compare/index.html', 'compare/', 'Synapse Linux compared with other distributions', 'Compare Synapse Linux with Linux Mint, Zorin OS, EndeavourOS, Fedora KDE, and other desktop distributions.'],
+  ['project', 'project/index.html', 'project/', 'About Synapse Linux — source code and documentation', 'Official links to the source code, documentation, releases, support, and license for Synapse Linux.'],
+  ['faq', 'faq/index.html', 'faq/', 'Frequently asked questions — Synapse Linux', 'Answers about hardware profiles, installation, Secure Boot, snapshots, and recovery.'],
+  ['quickstart', 'quickstart/index.html', 'quickstart/', 'Get started with Synapse Linux', 'Choose an ISO, boot from USB, install Synapse Linux, and complete first-run setup.']
+].map(([page, output, route, title, description]) => ({ page, output: `en/${output}`, route: `en/${route}`, sourceOutput: output, sourceRoute: route, locale: 'en', templatePage: `en/${page}`, title, description }));
+
+for (const iso of isoReleases) {
+  const isoPage = {
+    page: 'iso-download',
+    output: `downloads/${iso.slug}/index.html`,
+    route: `downloads/${iso.slug}/`,
+    title: `Synapse Linux ${iso.profile} — ISO 2026.11`,
+    description: `Изтеглете Synapse Linux 2026.11 за ${iso.profile}. SourceForge, Hugging Face mirror, SHA-256 и BitTorrent.`,
+    iso,
+    locale: 'bg',
+    navPage: 'downloads'
+  };
+  pages.push(isoPage);
+  englishPages.push({
+    ...isoPage,
+    output: `en/${isoPage.output}`,
+    route: `en/${isoPage.route}`,
+    sourceOutput: isoPage.output,
+    sourceRoute: isoPage.route,
+    locale: 'en',
+    templatePage: 'iso-download',
+    title: `Synapse Linux ${iso.profile} — 2026.11 ISO`,
+    description: `Download the Synapse Linux 2026.11 ISO for ${iso.profile}. SourceForge, Hugging Face mirror, SHA-256 details, and BitTorrent.`
+  });
+}
+pages.push(...englishPages);
+
 async function build() {
+  const plannedOutputs = new Set(pages.map(page => page.output.replaceAll('/', path.sep)));
   for (const page of pages) {
     const outputPath = path.join(root, page.output);
-    const rootPath = page.route ? '../' : '';
+    const rootPath = '../'.repeat(page.output.split('/').length - 1);
     let html = await ejs.renderFile(path.join(root, 'views/layout.ejs'), {
       ...page,
       root: rootPath,
+      locale: page.locale || 'bg',
+      navPage: page.navPage || page.page,
+      templatePage: page.templatePage || page.page,
+      languageHref: page.locale === 'en'
+        ? `${rootPath}${page.sourceOutput}`
+        : `${rootPath}en/${page.output}`,
+      alternateBgUrl: `${siteUrl}${page.locale === 'en' ? page.sourceRoute : page.route}`,
+      alternateEnUrl: `${siteUrl}${page.locale === 'en' ? page.route : `en/${page.route}`}`,
       pageUrl: `${siteUrl}${page.route}`,
       socialImage: `${siteUrl}assets/desktop-slide1.jpg`,
       structuredData: page.page === 'home' ? {
@@ -32,7 +127,7 @@ async function build() {
         '@type': 'WebSite',
         name: 'Synapse Linux',
         url: siteUrl,
-        inLanguage: 'bg'
+        inLanguage: page.locale || 'bg'
       } : null
     });
 
@@ -63,6 +158,8 @@ async function build() {
       const resolvedPath = fileSystem.existsSync(referencedPath) && fileSystem.statSync(referencedPath).isDirectory()
         ? path.join(referencedPath, 'index.html')
         : referencedPath;
+      const relativeOutput = path.relative(root, resolvedPath);
+      if (plannedOutputs.has(relativeOutput)) continue;
       if (!fileSystem.existsSync(resolvedPath)) {
         throw new Error(`${page.output} has a missing local reference: ${reference}`);
       }

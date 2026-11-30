@@ -1,25 +1,31 @@
-<a class="skip" href="#main">Към съдържанието</a>
+<a class="skip" href="#main"><%= locale === 'en' ? 'Skip to content' : 'Към съдържанието' %></a>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="<%= root %>index.html" aria-label="Synapse Linux">
+    <a class="brand" href="<%= root %><%= locale === 'en' ? 'en/' : '' %>index.html" aria-label="Synapse Linux">
       <img class="brand-mark" src="<%= root %>assets/synapse-logo.png" alt="">
       <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
     </a>
     <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-      <span class="sr-only">Меню</span><span class="hamburger" aria-hidden="true"></span>
+      <span class="sr-only"><%= locale === 'en' ? 'Menu' : 'Меню' %></span><span class="hamburger" aria-hidden="true"></span>
     </button>
-    <nav class="nav" id="primary-nav" aria-label="Основна навигация">
+    <nav class="nav" id="primary-nav" aria-label="<%= locale === 'en' ? 'Main navigation' : 'Основна навигация' %>">
       <% const links = [
-        ['features', 'Функции'], ['downloads', 'Изтегляне'], ['install', 'Инсталиране'],
-        ['setup', 'Настройка'], ['themes', 'Themes'], ['compare', 'Compare'], ['project', 'Проект']
+        ['features', locale === 'en' ? 'Features' : 'Функции'],
+        ['downloads', locale === 'en' ? 'Downloads' : 'Изтегляне'],
+        ['install', locale === 'en' ? 'Install' : 'Инсталиране'],
+        ['setup', locale === 'en' ? 'Setup' : 'Настройка'],
+        ['themes', locale === 'en' ? 'Themes' : 'Теми'],
+        ['compare', locale === 'en' ? 'Compare' : 'Сравнение'],
+        ['project', locale === 'en' ? 'Project' : 'Проект']
       ]; %>
       <% links.forEach(([key, label]) => { %>
-        <a href="<%= root + key %>/index.html" class="<%= page === key ? 'active' : '' %>" <%= page === key ? 'aria-current="page"' : '' %>><%= label %></a>
+        <a href="<%= root %><%= locale === 'en' ? 'en/' : '' %><%= key %>/index.html" class="<%= navPage === key ? 'active' : '' %>" <%= navPage === key ? 'aria-current="page"' : '' %>><%= label %></a>
       <% }); %>
       <span class="nav-tools">
-        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Смени цветовата тема">
-          <span aria-hidden="true">◐</span><span class="theme-label">Тема</span>
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="<%= locale === 'en' ? 'Change color theme' : 'Смени цветовата тема' %>">
+          <span aria-hidden="true">◐</span><span class="theme-label"><%= locale === 'en' ? 'Theme' : 'Тема' %></span>
         </button>
+        <span class="language-switch" role="group" aria-label="<%= locale === 'en' ? 'Language: English' : 'Език: български' %>"><span class="language-current" aria-current="true"><%= locale === 'en' ? 'EN' : 'BG' %></span><a href="<%= languageHref %>" lang="<%= locale === 'en' ? 'bg' : 'en' %>" aria-label="<%= locale === 'en' ? 'Switch to Bulgarian' : 'Switch to English' %>"><%= locale === 'en' ? 'BG' : 'EN' %></a></span>
       </span>
     </nav>
   </div>
