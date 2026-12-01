@@ -1368,17 +1368,6 @@ button {
 .footer-inner nav a {
   color:var(--muted)
 }
-.trademark-notice {
-  grid-column:1/-1;
-  margin:0;
-  padding:10px 0 2px;
-  border-top:1px solid var(--border-muted);
-  color:var(--muted);
-  font-size:12px
-}
-.trademark-notice a {
-  margin-left:4px
-}
 .sr-only {
   position:absolute;
   width:1px;
@@ -1686,9 +1675,6 @@ html[data-theme="dark"] .warning p {
     justify-content:flex-start;
     margin:3px 0 0;
     gap:10px 16px
-  }
-  .trademark-notice {
-    grid-column:1
   }
   .req-items {
     grid-template-columns:repeat(2,minmax(0,1fr));

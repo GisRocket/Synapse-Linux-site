@@ -33,7 +33,7 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="../index.html" aria-label="Synapse Linux">
       <img class="brand-mark" src="../assets/synapse-logo.png" alt="">
-      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+      <span>Synapse <span class="brand-muted">Linux</span></span>
     </a>
     <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="sr-only">Меню</span><span class="hamburger" aria-hidden="true"></span>
@@ -66,14 +66,33 @@
 </header>
 
     <main id="main" class="wrap main-layout">
-      <header class="page-heading"><p class="eyebrow">Инсталиране</p><h1>Инсталационно ръководство</h1><p class="lead">Предварителната проверка на хардуера и дисковите дялове намалява риска от проблеми по време на инсталацията.</p></header><ol class="steps"><li><span class="step-num">01</span><div><h2>Избор на ISO</h2><p>Профилът трябва да съответства на архитектурата и поддържаните процесорни инструкции.</p></div></li><li><span class="step-num">02</span><div><h2>Запис върху USB носител</h2><p>ISO образът може да бъде записан с Rufus в DD Image mode, balenaEtcher или Ventoy. Записът изтрива съдържанието на USB носителя.</p></div></li><li><span class="step-num">03</span><div><h2>Проверка на live средата</h2><p>Преди инсталация се препоръчва проверка на мрежата, звука, дисплея, яркостта и touchpad-а.</p></div></li><li><span class="step-num">04</span><div><h2>Инсталация с Calamares</h2><p>Инсталаторът се стартира чрез „Install Synapse Linux“. Схемата на дисковите дялове подлежи на внимателен преглед.</p></div></li></ol><aside class="warning"><span class="warning-mark">!</span><div><h2>Важно за Windows и дяловете</h2><p>Инсталацията може да промени данните на диска. Предварителното резервно копие е силно препоръчително. Calamares не може да смалява BitLocker дялове; свободното място трябва да бъде подготвено от Windows. EFI и Windows дялове, които трябва да се запазят, не бива да се форматират.</p><a class="" href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Пълно инсталационно ръководство<span aria-hidden="true"> ↗</span></a></div></aside><div class="detail-grid install-notes"><article class="detail-card"><h2>Secure Boot</h2><p>ISO стартира със Secure Boot изключен. Настройването му след инсталация на x86 UEFI изисква локален MOK ключ и няколко ръчни стъпки. ARM64 Secure Boot не се предоставя.</p><a class="button secondary" href="../setup/index.html">Стъпки за настройка<span aria-hidden="true"> →</span></a></article><article class="detail-card"><h2>Recovery дял</h2><p>Recovery дялът от 6 GiB се създава при автоматично пълнодисково разпределение. Схемите alongside/manual не го добавят автоматично.</p></article></div>
+      <header class="page-heading">
+  <p class="eyebrow">Инсталиране</p>
+  <h1>Инсталационно ръководство</h1>
+  <p class="lead">Подгответе носителя и диска предварително. Прегледайте внимателно всеки избор в Calamares, преди да приложите промените.</p>
+</header>
+
+<ol class="steps">
+  <li><span class="step-num">01</span><div><h2>Изберете ISO за устройството</h2><p>Използвайте x86_64-v3 само ако процесорът поддържа AVX2 и останалите инструкции от профила. x86_64-v2 е за по-широк набор x86_64 системи, а ARM64 — за съвместими ARM устройства. Профилът x86_64-v3 включва kpatch.</p><a href="../downloads/index.html">Сравнете ISO профилите<span aria-hidden="true"> →</span></a></div></li>
+  <li><span class="step-num">02</span><div><h2>Запишете ISO върху USB</h2><p>Използвайте Rufus в режим DD Image, balenaEtcher или Ventoy. Записът изтрива избраната флашка — проверете устройството преди потвърждение.</p></div></li>
+  <li><span class="step-num">03</span><div><h2>Стартирайте live средата</h2><p>Отворете Boot менюто на компютъра и изберете USB носителя в UEFI режим. За стартиране на ISO изключете Secure Boot. Проверете мрежата, звука, дисплея и touchpad-а.</p></div></li>
+  <li><span class="step-num">04</span><div><h2>Проверете схемата на дяловете</h2><p>Преди да потвърдите, уверете се, че е избран правилният диск и че съществуващите EFI, Windows и лични данни ще бъдат запазени според плана ви. Автоматичната инсталация върху целия диск изтрива избрания диск.</p></div></li>
+  <li><span class="step-num">05</span><div><h2>Инсталирайте с Calamares</h2><p>Стартирайте „Install Synapse Linux“, изберете език, часова зона, клавиатура и потребител. Прегледайте обобщението на дисковите промени още веднъж, преди да започне записът.</p></div></li>
+</ol>
+
+<aside class="warning"><span class="warning-mark">!</span><div><h2>Преди да променяте диска</h2><p>Направете резервно копие на важните файлове. Calamares не може да смалява BitLocker дялове — освободете място от Windows предварително. Не форматирайте EFI или Windows дял, който искате да запазите. Ако не сте сигурни кой диск е избран, спрете и проверете, преди да продължите.</p><a href="https://github.com/GisRocket/Synapse-Linux/blob/master/INSTALL.md">Пълно инсталационно ръководство<span aria-hidden="true"> ↗</span></a></div></aside>
+
+<div class="detail-grid install-notes">
+  <article class="detail-card"><h2>RE (recovery) дял</h2><p>При автоматично разпределение върху целия диск се създава отделен 6 GiB recovery дял. При alongside или ръчно разпределение той не се добавя автоматично. Проверете схемата в обобщението на Calamares.</p></article>
+  <article class="detail-card"><h2>Secure Boot</h2><p>ISO образът се стартира със Secure Boot изключен. След инсталация на x86 система с UEFI можете да го включите, като създадете и запишете локален MOK ключ, потвърдите го в MokManager и включите Secure Boot във фърмуера. ARM64 Secure Boot не се поддържа.</p><a class="button secondary" href="../setup/index.html">Стъпки за Secure Boot<span aria-hidden="true"> →</span></a></article>
+</div>
 
     </main>
     <footer class="footer">
   <div class="wrap footer-inner">
     <a class="brand footer-brand" href="../index.html">
       <img class="brand-mark" src="../assets/synapse-logo.png" alt="">
-      <span>Synapse <span class="brand-muted">Linux<sup>®</sup></span></span>
+      <span>Synapse <span class="brand-muted">Linux</span></span>
     </a>
     <span>Независим проект, базиран на Arch Linux.</span>
     <nav aria-label="Допълнителна навигация">
@@ -84,10 +103,6 @@
       <a href="https://github.com/GisRocket/Synapse-Linux/blob/main/LICENSE">Лиценз GPL-3.0</a>
       <a href="https://github.com/GisRocket/Synapse-Linux/issues">Поддръжка</a>
     </nav>
-    <p class="trademark-notice">
-      Linux® е регистрирана търговска марка на Linus Torvalds в САЩ и други държави.
-      <a href="https://www.linuxfoundation.org/legal/the-linux-mark">Информация за търговската марка от Linux Foundation</a>
-    </p>
   </div>
 </footer>
 
