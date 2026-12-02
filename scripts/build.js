@@ -170,42 +170,8 @@ async function build() {
     console.log(`Built ${page.output}`);
   }
 
-  const sitemapPages = pages.map(page => {
-    if (page.locale === 'en') {
-      return {
-        route: page.route,
-        bgRoute: page.sourceRoute,
-        enRoute: page.route,
-        lastmod: page.output === 'en/index.html' ? '2026-12-01' : '2026-12-01'
-      };
-    }
-
-    return {
-      route: page.route,
-      bgRoute: page.route,
-      enRoute: `en/${page.route}`,
-      lastmod: page.output === 'index.html' ? '2026-12-02' : '2026-12-01'
-    };
-  });
-  const sitemap = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...sitemapPages.flatMap(page => [
-      '  <url>',
-      `    <loc>${siteUrl}${page.route}</loc>`,
-      `    <lastmod>${page.lastmod}</lastmod>`,
-      `    <xhtml:link rel="alternate" hreflang="bg" href="${siteUrl}${page.bgRoute}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${page.enRoute}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${page.bgRoute}"/>`,
-      '  </url>'
-    ]),
-    '</urlset>',
-    ''
-  ].join('\n');
-  await fs.writeFile(path.join(root, 'sitemap.xml'), sitemap, 'utf8');
   await fs.writeFile(path.join(root, 'robots.txt'), `User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`, 'utf8');
-  console.log('Built sitemap.xml and robots.txt');
+  console.log('Built robots.txt');
 }
 
 build().catch(error => {
