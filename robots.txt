@@ -3,4 +3,4 @@ Allow: /
 
 User-agent: *
 Allow: /
-Sitemap: https://gisrocket.github.io/Synapse-Linux/sitemap.xml
+Sitemap: https://gisrocket.github.io/Synapse-Linux-site/sitemap.xml
