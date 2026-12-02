@@ -4,7 +4,7 @@ const path = require('node:path');
 const ejs = require('ejs');
 
 const root = path.resolve(__dirname, '..');
-const siteUrl = 'https://gisrocket.github.io/Synapse-Linux-site/';
+const siteUrl = (process.env.SITE_URL || 'https://gisrocket.github.io/Synapse-Linux-site/').replace(/\/?$/, '/');
 // Release filenames and SHA-256 values are taken from the matching SourceForge file entries.
 const isoReleases = [
   {
@@ -170,8 +170,33 @@ async function build() {
     console.log(`Built ${page.output}`);
   }
 
+  const sitemapPages = pages;
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...sitemapPages.map(page => {
+      const bgRoute = page.locale === 'en' ? page.sourceRoute : page.route;
+      const enRoute = page.locale === 'en' ? page.route : `en/${page.route}`;
+      const alternate = (lang, route) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(siteUrl + route)}"/>`;
+      return [
+        '  <url>',
+        `    <loc>${escapeXml(siteUrl + page.route)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        alternate('bg', bgRoute),
+        alternate('en', enRoute),
+        alternate('x-default', bgRoute),
+        '  </url>'
+      ].join('\n');
+    }),
+    '</urlset>',
+    ''
+  ].join('\n');
+  await fs.writeFile(path.join(root, 'sitemap.xml'), sitemap, 'utf8');
   await fs.writeFile(path.join(root, 'robots.txt'), `User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`, 'utf8');
-  console.log('Built robots.txt');
+  await fs.writeFile(path.join(root, '.nojekyll'), '', 'utf8');
+  console.log('Built sitemap.xml, robots.txt, and .nojekyll');
 }
 
 build().catch(error => {
