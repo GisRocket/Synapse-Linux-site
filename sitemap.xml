@@ -1,29 +1,186 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/features/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/downloads/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/install/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/setup/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/themes/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/compare/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/project/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/faq/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/quickstart/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/downloads/arm64/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/features/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/install/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/setup/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/themes/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/compare/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/project/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/faq/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/quickstart/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v2/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v3/</loc></url>
-  <url><loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/arm64/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/features/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/features/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/features/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/downloads/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/install/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/install/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/install/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/setup/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/setup/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/themes/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/themes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/themes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/themes/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/compare/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/compare/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/project/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/project/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/project/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/project/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/faq/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/faq/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/quickstart/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/quickstart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/quickstart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/quickstart/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v2/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/downloads/arm64/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/arm64/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/arm64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/arm64/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/features/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/features/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/features/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/install/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/install/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/install/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/setup/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/setup/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/themes/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/themes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/themes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/themes/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/compare/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/compare/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/project/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/project/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/project/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/project/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/faq/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/faq/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/quickstart/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/quickstart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/quickstart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/quickstart/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v2/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v2/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v2/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v3/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/x86_64-v3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/x86_64-v3/"/>
+  </url>
+  <url>
+    <loc>https://gisrocket.github.io/Synapse-Linux/en/downloads/arm64/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gisrocket.github.io/Synapse-Linux/downloads/arm64/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gisrocket.github.io/Synapse-Linux/en/downloads/arm64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gisrocket.github.io/Synapse-Linux/downloads/arm64/"/>
+  </url>
 </urlset>
