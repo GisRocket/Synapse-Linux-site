@@ -19,37 +19,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        run: npm run build
-
-      - name: Stage static site
-        run: >-
-          rsync -a
-          --exclude='.git/'
-          --exclude='node_modules/'
-          --exclude='.github/'
-          --exclude='views/'
-          --exclude='scripts/'
-          --exclude='package.json'
-          --exclude='package-lock.json'
-          --exclude='README.md'
-          --exclude='WEBSITE_BRIEF.md'
-          --exclude='LICENSE'
-          ./ _site/
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: .
+          include-hidden-files: true
 
   deploy:
     environment:
