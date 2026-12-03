@@ -5,7 +5,7 @@
 </header>
 
 <ol class="steps">
-  <li><span class="step-num">01</span><div><h2>Choose an ISO for your device</h2><p>Use x86_64-v3 only if your processor supports AVX2 and the rest of that profile. x86_64-v2 supports a wider range of x86_64 systems; ARM64 is for compatible ARM devices. The x86_64-v3 profile includes kpatch.</p><a href="../downloads/index.html">Compare ISO profiles<span aria-hidden="true"> →</span></a></div></li>
+  <li><span class="step-num">01</span><div><h2>Choose an ISO for your device</h2><p>Use x86_64-v3 only if your processor supports AVX2 and the rest of that profile. x86_64-v2 supports a wider range of x86_64 systems; ARM64 is for compatible ARM devices. x86_64-v3 does not guarantee kpatch; the kernel configuration must enable CONFIG_LIVEPATCH.</p><a href="../downloads/index.html">Compare ISO profiles<span aria-hidden="true"> →</span></a></div></li>
   <li><span class="step-num">02</span><div><h2>Write the ISO to a USB drive</h2><p>Use Rufus in DD Image mode, balenaEtcher, or Ventoy. Writing erases the selected USB drive, so verify the device before confirming.</p></div></li>
   <li><span class="step-num">03</span><div><h2>Boot the live environment</h2><p>Open your computer's boot menu and select the USB drive in UEFI mode. Disable Secure Boot to boot the ISO. Check networking, sound, display, and the touchpad.</p></div></li>
   <li><span class="step-num">04</span><div><h2>Review the partition layout</h2><p>Before confirming, check that you selected the right disk and that existing EFI, Windows, and personal data will be handled as intended. Automatic full-disk installation erases the selected disk.</p></div></li>
